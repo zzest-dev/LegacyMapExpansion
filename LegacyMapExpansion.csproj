@@ -3,7 +3,7 @@
     <TargetFramework>net472</TargetFramework>
     <LangVersion>latest</LangVersion>
     <AssemblyName>LegacyMapExpansion</AssemblyName>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <EnableDefaultItems>false</EnableDefaultItems>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -49,8 +49,8 @@
     <Error Condition="'$(MapPlatform)' != 'Windows' and '$(MapPlatform)' != 'Linux'" Text="MapPlatform must be Windows or Linux." />
     <Error Condition="!Exists('$(MapBundlePath)')" Text="Map bundle is missing for $(MapPlatform). Build the matching Unity resources first." />
     <Error Condition="!Exists('$(ServerMapBundlePath)')" Text="Server map bundle is missing for $(MapPlatform). Run MapServerBuild.Build first." />
-    <Warning Condition="!Exists('$(BigCityLegacyDll)')" Code="LME001" Text="BigCityLegacy.dll not found. Install BCL 1.4.2+ or pass -p:BigCityLegacyDll=absolute/path/BigCityLegacy.dll." />
-    <Error Condition="!Exists('$(BigCityLegacyDll)')" Text="BCL 1.4.2+ is required for activation and restart API." />
+    <Warning Condition="!Exists('$(BigCityLegacyDll)')" Code="LME001" Text="BigCityLegacy.dll not found. Install BCL 1.5.0+ or pass -p:BigCityLegacyDll=absolute/path/BigCityLegacy.dll." />
+    <Error Condition="!Exists('$(BigCityLegacyDll)')" Text="BCL 1.5.0+ is required for the Plugin API." />
     <Error Condition="'$(GameDir)' == ''" Text="Set GameDir to the MadOut2 PC 9.4 installation directory." />
     <Error Condition="!Exists('$(ManagedDir)\Assembly-CSharp.dll')" Text="GameDir does not contain game_Data/Managed/Assembly-CSharp.dll." />
     <Error Condition="!Exists('$(BepInExDir)\BepInEx.dll')" Text="Install BepInEx 5 into GameDir before building." />

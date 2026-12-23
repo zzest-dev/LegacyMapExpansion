@@ -12,11 +12,13 @@ using UnityEngine;
 
 namespace LegacyMapExpansion
 {
-    [BepInPlugin("com.bigcitylegacy.map1018", "Legacy Map Expansion", "1.0.1")]
-    [BepInDependency("com.bigcitylegacy.baseplugin", "1.4.2")]
+    [BepInPlugin("com.bigcitylegacy.map1018", "Legacy Map Expansion", "1.0.2")]
+    [BepInDependency("com.bigcitylegacy.baseplugin", "1.5.0")]
+    [LegacyPluginApi(1, LegacyPluginFeatureLevel.ClientOptional)]
     [LegacyPluginActivation(RequiresRestart = true)]
     public sealed class Plugin : BaseUnityPlugin, ILegacyPluginActivation
     {
+        private ILegacyPluginContext api;
         internal static Plugin Instance;
         internal static MapAssets Assets;
         internal static volatile bool Ready;
@@ -40,7 +42,7 @@ namespace LegacyMapExpansion
         {
             Instance = this;
             Enabled = Config.Bind("General", "Enabled", true, "Enable the map expansion on the next game start.");
-            MapSettings.Install();
+            api = LegacyPluginApi.CreateContext(this);
             if (!Enabled.Value) return;
             try
             {
@@ -74,6 +76,7 @@ namespace LegacyMapExpansion
 
         private void OnDestroy()
         {
+            api?.Dispose();
             if (Instance != this) return;
             Ready = false;
             harmony?.UnpatchSelf();
